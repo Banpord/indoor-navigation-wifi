@@ -1,0 +1,84 @@
+name: myprojiect # ✅ แก้ชื่อโปรเจกต์ (แนะนำภาษาอังกฤษตัวเล็ก ไม่มีช่องว่าง)
+description: "A new Flutter project."
+publish_to: "none"
+
+version: 3.1.8 # ✅ แก้หมายเลขเวอร์ชันแอป (version+buildNumber)
+
+environment:
+  sdk: ^3.7.0
+
+# =========================================
+# 📦 ส่วนจัดการแพ็กเกจ (Dependencies)
+# =========================================
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # แพ็กเกจพื้นฐาน
+  cupertino_icons: ^1.0.8
+  http: ^1.2.0
+  google_fonts: ^6.1.0
+  easy_localization: ^3.0.7 # ✅ เก็บไว้แค่อันเดียว (ลบอันที่ซ้ำด้านล่างออก)
+  flutter_compass: ^0.8.0 # สำหรับเข็มทิศ
+  shared_preferences: ^2.2.2 # สำหรับเก็บข้อมูลเล็กๆ น้อย
+  provider: ^6.1.1 # สำหรับ State Management
+  intl: 0.19.0 # สำหรับจัดการวันที่และเวลา
+  flutter_secure_storage: ^9.0.0 # สำหรับเก็บข้อมูลสำคัญอย่างปลอดภัย
+
+  # 🔥 แพ็กเกจสำหรับทำ Fingerprint & Wi-Fi
+  wifi_scan: ^0.4.0 # สำหรับสแกน Wi-Fi
+  permission_handler: ^11.3.0 # สำหรับขออนุญาตเข้าถึง Location
+  geolocator: ^14.0.2 # สำหรับขออนุญาตเข้าถึง Location (บางกรณีต้องใช้ร่วมกับ permission_handler)
+  path_provider: ^2.1.2 # สำหรับเข้าถึงไฟล์ในเครื่อง (เช่น เก็บข้อมูลที่ดาวน์โหลดมา)
+  share_plus: ^7.2.2 # สำหรับแชร์ไฟล์
+
+# =========================================
+# 🛠️ ส่วนจัดการแพ็กเกจสำหรับพัฒนา (Dev Dependencies)
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+  # แพ็กเกจเครื่องมือ (Dev Tools)
+  flutter_launcher_icons: ^0.13.1 # ทำไอคอน
+  flutter_native_splash: ^2.4.3 # ทำหน้าจอเปิดแอป
+
+# =========================================
+# ⚙️ ตั้งค่า Flutter และ Assets
+# =========================================
+flutter:
+  uses-material-design: true
+
+  # รูปภาพที่ใช้ในแอป
+  assets:
+    - assets/ # ✅ บรรทัดนี้จะรวมไฟล์ทุกอย่างที่วางใน folder assets (ไม่ต้องพิมพ์ชื่อไฟล์แยก)
+    - assets/translations/ # 👈 จำเป็นสำหรับระบบเปลี่ยนภาษา
+    - shorebird.yaml # (ปกติไฟล์นี้ไม่ต้องใส่ใน assets ยกเว้นคุณเขียนโค้ดอ่านไฟล์นี้ในแอป)
+
+# =========================================
+# 🎨 ตั้งค่าไอคอนแอป (Launcher Icons)
+# =========================================
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/iconapp.png"
+  min_sdk_android: 21
+
+  # --- สิ่งที่ต้องเพิ่มเพื่อแก้ปัญหาไอคอนไม่เต็มกรอบบน Android ---
+  adaptive_icon_background: "#FFFFFF" # ใส่โค้ดสี หรือใส่ path ของรูปพื้นหลังก็ได้ เช่น "assets/images/bg.png"
+  adaptive_icon_foreground: "assets/images/iconapp.png" # แนะนำให้ใช้รูปโลโก้แบบพื้นหลังโปร่งใส (Transparent)
+  # --------------------------------------------------------
+
+  web:
+    generate: true
+    image_path: "assets/images/Gemini_Generated_Image_ppbcb9ppbcb9ppbc.png"
+    background_color: "#ffffff"
+    theme_color: "#ffffff"
+
+# =========================================
+# 🌊 ตั้งค่าหน้าจอ Splash Screen
+# =========================================
+flutter_native_splash:
+  color: "#0D1117"
+  # image: assets/logo.png  <-- ถ้ามีโลโก้ค่อยเปิดบรรทัดนี้
